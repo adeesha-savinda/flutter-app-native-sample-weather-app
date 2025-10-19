@@ -1,0 +1,47 @@
+name: weather_app
+description: "Sample project to demonstrate Asgardeo capabilities of App Native authentication."
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.8
+  
+  # State Management
+  flutter_bloc: ^9.1.1
+  
+  # API Calls
+  http: ^1.5.0
+  
+  # Value Equality
+  equatable: ^2.0.7
+
+  # Service Locator (optional but recommended for clean architecture)
+  get_it: ^8.2.0
+
+  # For handling API keys securely
+  flutter_dotenv: ^6.0.0
+
+  # For secure storage of data in device (eg: key chain in apple)
+  flutter_secure_storage: ^9.2.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+
+flutter:
+
+  uses-material-design: true
+
+  assets:
+    - .env
