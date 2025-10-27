@@ -7,8 +7,8 @@ class ApiClient {
   final http.Client httpClient;
   final FlutterSecureStorage secureStorage;
 
-  final apiUrl = dotenv.env['OPENWEATHER_API_URL'];
-  final apiKey = dotenv.env['OPENWEATHER_API_KEY'];
+  final String apiUrl = dotenv.env['OPENWEATHER_API_URL']!;
+  final String apiKey = dotenv.env['OPENWEATHER_API_KEY']!;
 
   ApiClient({required this.httpClient, required this.secureStorage});
 
@@ -29,9 +29,14 @@ class ApiClient {
     }
   }
 
-  Future<dynamic> get(String url) async {
+  Future<dynamic> get(String path, Map<String, String> queryParams) async {
     final headers = await _getHeaders();
-    final response = await httpClient.get(Uri.parse(url), headers: headers);
+    final response = await httpClient.get(
+      Uri.parse(
+        '$apiUrl$path',
+      ).replace(queryParameters: queryParams..addAll({'appid': apiKey})),
+      headers: headers,
+    );
     return _handleResponse(response);
   }
 

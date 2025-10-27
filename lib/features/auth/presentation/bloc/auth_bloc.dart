@@ -10,6 +10,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthInitiated>(_onAuthInitiated);
     on<UsernameAndPasswordSubmitted>(_onUsernameAndPasswordSubmitted);
     on<EmailOtpSubmitted>(_onEmailOtpSubmitted);
+    on<AuthReset>(_onAuthReset);
   }
 
   Future<void> _onAuthInitiated(
@@ -19,7 +20,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(state.copyWith(status: AuthStatus.loading));
     try {
       final response = await authRepository.initAuth();
-      if (response['flowStatus'] == 'INCOMPLETE') {
+      if (response['flowStatus'].contains('INCOMPLETE')) {
         emit(
           state.copyWith(
             status: AuthStatus.authInProgress,
@@ -30,8 +31,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
                 response['nextStep']['authenticators'][0]['authenticatorId'],
           ),
         );
-        String fid = response['flowId'];
-        print('Received: $fid');
       }
     } catch (e) {
       emit(
@@ -110,5 +109,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         ),
       );
     }
+  }
+
+  _onAuthReset(AuthReset event, Emitter<AuthState> emit) {
+    emit(const AuthState());
   }
 }

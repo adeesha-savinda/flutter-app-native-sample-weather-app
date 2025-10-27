@@ -19,6 +19,8 @@ An API Key from [Open Weather](https://openweathermap.org/api) needs to be obtai
 ### 1. Creating Application in Asgardeo
 To interface with Asgardeo, you must first register your application.
 
+> **Disclaimer:** This application currently supports "Username & Password" and "Email OTP" authenticators only. The rest of the authenticators will be added progressively.
+
 1. On the menu to your left hand click **Applications**
 2. Click on **+ New Application** to create a new application
 3. Select **Mobile Application** from the list

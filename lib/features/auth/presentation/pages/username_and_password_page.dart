@@ -34,13 +34,29 @@ class _UsernameAndPasswordPageState extends State<UsernameAndPasswordPage> {
           }
         },
         builder: (context, state) {
+          if (state.status == AuthStatus.loading) {
+            return Center(child: CircularProgressIndicator());
+          }
           return Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.all(40.0),
             child: Form(
               key: _formKey,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Text(
+                    'Sign In',
+                    style: Theme.of(context).textTheme.headlineLarge,
+                    textAlign: TextAlign.left,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Enter your username and password to continue.',
+                    style: Theme.of(context).textTheme.bodyMedium,
+                    textAlign: TextAlign.left,
+                  ),
+                  const SizedBox(height: 32),
                   TextFormField(
                     controller: _usernameController,
                     decoration: const InputDecoration(
@@ -65,23 +81,20 @@ class _UsernameAndPasswordPageState extends State<UsernameAndPasswordPage> {
                       return null;
                     },
                   ),
-                  const SizedBox(height: 24),
-                  if (state.status == AuthStatus.loading)
-                    const CircularProgressIndicator()
-                  else
-                    ElevatedButton(
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          context.read<AuthBloc>().add(
-                            UsernameAndPasswordSubmitted(
-                              username: _usernameController.text,
-                              password: _passwordController.text,
-                            ),
-                          );
-                        }
-                      },
-                      child: const Text('Login'),
-                    ),
+                  const SizedBox(height: 32),
+                  ElevatedButton(
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                        context.read<AuthBloc>().add(
+                          UsernameAndPasswordSubmitted(
+                            username: _usernameController.text,
+                            password: _passwordController.text,
+                          ),
+                        );
+                      }
+                    },
+                    child: const Text('Sign In'),
+                  ),
                 ],
               ),
             ),

@@ -7,6 +7,7 @@ class AuthState extends Equatable {
   final String? flowId;
   final String? nextAuthenticator;
   final String? nextAuthenticatorId;
+  final String? message;
   final String? errorMessage;
 
   const AuthState({
@@ -14,6 +15,7 @@ class AuthState extends Equatable {
     this.flowId,
     this.nextAuthenticator,
     this.nextAuthenticatorId,
+    this.message,
     this.errorMessage,
   });
 

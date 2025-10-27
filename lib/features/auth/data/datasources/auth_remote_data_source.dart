@@ -84,7 +84,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     String username,
     String password,
   ) async {
-    print('Passing: $nextAuthenticatorId');
     final response = await authClient.post(
       '/oauth2/authn',
       {'Accept': 'application/json', 'Content-Type': 'application/json'},

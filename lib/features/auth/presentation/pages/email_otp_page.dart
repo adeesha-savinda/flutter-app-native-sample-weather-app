@@ -31,37 +31,45 @@ class _EmailOtpPageState extends State<EmailOtpPage> {
           }
         },
         builder: (context, state) {
+          if (state.status == AuthStatus.loading) {
+            return Center(child: CircularProgressIndicator());
+          }
           return Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.all(40.0),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'Enter your OTP code',
-                  style: TextStyle(fontSize: 18),
+                Text(
+                  'OTP Verification',
+                  style: Theme.of(context).textTheme.headlineLarge,
+                  textAlign: TextAlign.left,
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 12),
+                Text(
+                  'Enter your username and password to continue.',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                  textAlign: TextAlign.left,
+                ),
+                const SizedBox(height: 32),
                 TextField(
                   controller: _emailOtpController,
                   decoration: const InputDecoration(
                     labelText: 'Email OTP Code',
-                    hintText: '0000',
                   ),
                   keyboardType: TextInputType.number,
                   maxLength: 4,
+                  textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),
-                if (state.status == AuthStatus.loading)
-                  const CircularProgressIndicator()
-                else
-                  ElevatedButton(
-                    onPressed: () {
-                      context.read<AuthBloc>().add(
-                        EmailOtpSubmitted(otpCode: _emailOtpController.text),
-                      );
-                    },
-                    child: const Text('Verify'),
-                  ),
+                ElevatedButton(
+                  onPressed: () {
+                    context.read<AuthBloc>().add(
+                      EmailOtpSubmitted(otpCode: _emailOtpController.text),
+                    );
+                  },
+                  child: const Text('Continue'),
+                ),
               ],
             ),
           );

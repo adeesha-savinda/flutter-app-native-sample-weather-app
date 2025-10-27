@@ -29,4 +29,6 @@ class EmailOtpSubmitted extends AuthEvent {
   List<Object?> get props => [otpCode];
 }
 
+class AuthReset extends AuthEvent {}
+
 class LogoutInititated extends AuthEvent {}
