@@ -5,7 +5,7 @@ import '../bloc/auth_event.dart';
 import '../bloc/auth_state.dart';
 
 class UsernameAndPasswordPage extends StatefulWidget {
-  const UsernameAndPasswordPage({Key? key}) : super(key: key);
+  const UsernameAndPasswordPage({super.key});
 
   @override
   State<UsernameAndPasswordPage> createState() =>
@@ -23,9 +23,7 @@ class _UsernameAndPasswordPageState extends State<UsernameAndPasswordPage> {
       appBar: AppBar(title: const Text('Username & Password')),
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
-          if (state.status == AuthStatus.authenticated) {
-            Navigator.of(context).pushReplacementNamed('/weather');
-          } else if (state.status == AuthStatus.error) {
+          if (state.status == AuthStatus.error) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.errorMessage ?? 'Verification failed'),

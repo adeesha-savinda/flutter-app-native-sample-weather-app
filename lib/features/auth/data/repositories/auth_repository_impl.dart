@@ -50,4 +50,17 @@ class AuthRepositoryImpl implements AuthRepository {
     // TODO: implement logout
     throw UnimplementedError();
   }
+
+  @override
+  Future<Map<String, dynamic>> identifierFirst(
+    String currentFlowId,
+    String nextAuthenticatorId,
+    String identifier,
+  ) async {
+    return await authRemoteDataSource.identifierFirst(
+      currentFlowId,
+      nextAuthenticatorId,
+      identifier,
+    );
+  }
 }

@@ -20,9 +20,7 @@ class _EmailOtpPageState extends State<EmailOtpPage> {
       appBar: AppBar(title: const Text('Email OTP')),
       body: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
-          if (state.status == AuthStatus.authenticated) {
-            Navigator.of(context).pushReplacementNamed('/weather');
-          } else if (state.status == AuthStatus.error) {
+          if (state.status == AuthStatus.error) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.errorMessage ?? 'Verification failed'),

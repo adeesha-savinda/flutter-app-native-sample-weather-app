@@ -5,7 +5,7 @@ import '../bloc/weather_state.dart';
 import '../bloc/weather_event.dart';
 
 class WeatherPage extends StatefulWidget {
-  const WeatherPage({Key? key}) : super(key: key);
+  const WeatherPage({super.key});
 
   @override
   State<WeatherPage> createState() => _WeatherPageState();
@@ -16,7 +16,7 @@ class _WeatherPageState extends State<WeatherPage> {
   void initState() {
     super.initState();
     // Fetch weather when page loads
-    context.read<WeatherBloc>().add(FetchWeather('Colombo'));
+    context.read<WeatherBloc>().add(FetchWeather('Bangalore'));
   }
 
   @override
@@ -29,7 +29,7 @@ class _WeatherPageState extends State<WeatherPage> {
             icon: const Icon(Icons.logout),
             onPressed: () {
               // context.read<AuthBloc>().add(LogoutRequested());
-              // Navigator.of(context).pushReplacementNamed('/login');
+              Navigator.of(context).pushReplacementNamed('/login');
             },
           ),
         ],
@@ -46,29 +46,92 @@ class _WeatherPageState extends State<WeatherPage> {
                   } else if (state.status == WeatherStatus.loaded) {
                     final weather = state.weather!;
                     return Padding(
-                      padding: const EdgeInsets.all(24.0),
+                      padding: const EdgeInsets.all(20.0),
                       child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          Text(
-                            weather.cityName,
-                            style: const TextStyle(
-                              fontSize: 32,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          Row(
+                            children: [
+                              const Icon(Icons.location_on_outlined),
+                              const SizedBox(width: 4),
+                              Text(
+                                weather.cityName,
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.headlineLarge,
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 16),
-                          Image.network(
-                            'https://openweathermap.org/img/wn/${weather.icon}@2x.png',
+                          const SizedBox(height: 12),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                weather.temperature.toStringAsFixed(1),
+                                style: Theme.of(context).textTheme.displayLarge,
+                              ),
+                              Text(
+                                '°C',
+                                style: Theme.of(context).textTheme.displaySmall,
+                              ),
+                            ],
                           ),
-                          Text(
-                            '${weather.temperature.toStringAsFixed(1)}°C',
-                            style: const TextStyle(fontSize: 48),
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              Image.network(
+                                'https://openweathermap.org/img/wn/${weather.icon}.png',
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                // Capitalizing the first letter of description
+                                weather.description[0].toUpperCase() +
+                                    weather.description.substring(1),
+                                style: const TextStyle(fontSize: 20),
+                              ),
+                            ],
                           ),
-                          Text(
-                            weather.description,
-                            style: const TextStyle(fontSize: 20),
+                          const SizedBox(height: 40),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              Column(
+                                children: [
+                                  Row(
+                                    children: [
+                                      const Text('High'),
+                                      const Icon(Icons.arrow_upward),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    '${weather.highTemperature.toStringAsFixed(1)}°C',
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.headlineLarge,
+                                  ),
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Row(
+                                    children: [
+                                      const Text('Low'),
+                                      const Icon(Icons.arrow_downward),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    '${weather.lowTemperature.toStringAsFixed(1)}°C',
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.headlineLarge,
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                           const SizedBox(height: 24),
                           Row(
@@ -76,16 +139,36 @@ class _WeatherPageState extends State<WeatherPage> {
                             children: [
                               Column(
                                 children: [
-                                  const Text('Humidity'),
-                                  const Icon(Icons.water_drop),
-                                  Text('${weather.humidity}%'),
+                                  Row(
+                                    children: [
+                                      const Text('Humidity'),
+                                      const Icon(Icons.water_drop_outlined),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    '${weather.humidity}%',
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.headlineLarge,
+                                  ),
                                 ],
                               ),
                               Column(
                                 children: [
-                                  const Text('Wind Speed'),
-                                  const Icon(Icons.air),
-                                  Text('${weather.windSpeed} m/s'),
+                                  Row(
+                                    children: [
+                                      const Text('Wind Speed'),
+                                      const Icon(Icons.air_outlined),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    '${weather.windSpeed.toStringAsFixed(1)} m/s',
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.headlineLarge,
+                                  ),
                                 ],
                               ),
                             ],
@@ -108,7 +191,7 @@ class _WeatherPageState extends State<WeatherPage> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           // Refresh weather data
-          context.read<WeatherBloc>().add(FetchWeather('Colombo'));
+          context.read<WeatherBloc>().add(FetchWeather('Bangalore'));
         },
         child: const Icon(Icons.refresh),
       ),

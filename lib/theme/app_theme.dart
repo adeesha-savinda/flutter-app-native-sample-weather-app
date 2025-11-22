@@ -40,15 +40,16 @@ class AppTheme {
       ),
 
       textTheme: const TextTheme(
-        displayLarge: TextStyle(
-          fontSize: 32,
-          fontWeight: FontWeight.bold,
-          color: AppColors.textPrimary,
-        ),
+        displayLarge: TextStyle(fontSize: 84, color: AppColors.textPrimary),
+        displayMedium: TextStyle(fontSize: 64, color: AppColors.textPrimary),
+        displaySmall: TextStyle(fontSize: 48, color: AppColors.textPrimary),
         headlineLarge: TextStyle(fontSize: 32, color: AppColors.textPrimary),
+        headlineSmall: TextStyle(fontSize: 24, color: AppColors.textSecondary),
         bodyLarge: TextStyle(fontSize: 16, color: AppColors.textPrimary),
         bodyMedium: TextStyle(fontSize: 14, color: AppColors.textSecondary),
       ),
+
+      iconTheme: const IconThemeData(color: AppColors.textPrimary),
     );
   }
 }

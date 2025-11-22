@@ -6,6 +6,11 @@ abstract class AuthRepository {
     String username,
     String password,
   );
+  Future<Map<String, dynamic>> identifierFirst(
+    String currentFlowId,
+    String nextAuthenticatorId,
+    String identifier,
+  );
   Future<Map<String, dynamic>> emailOtp(
     String currentFlowId,
     String nextAuthenticatorId,

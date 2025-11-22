@@ -20,6 +20,15 @@ class UsernameAndPasswordSubmitted extends AuthEvent {
   List<Object?> get props => [username, password];
 }
 
+class IdentifierFirstSubmitted extends AuthEvent {
+  final String identifier;
+
+  IdentifierFirstSubmitted({required this.identifier});
+
+  @override
+  List<Object?> get props => [identifier];
+}
+
 class EmailOtpSubmitted extends AuthEvent {
   final String otpCode;
 

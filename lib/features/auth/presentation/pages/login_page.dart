@@ -6,6 +6,7 @@ import '../bloc/auth_state.dart';
 import 'email_otp_page.dart';
 import 'username_and_password_page.dart';
 import 'unsupported_authenticator_page.dart';
+import 'identifier_first_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -30,6 +31,10 @@ class _LoginPageState extends State<LoginPage> {
               Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => EmailOtpPage()));
+            } else if (state.nextAuthenticator == 'Identifier First') {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => IdentifierFirstPage()));
             } else {
               Navigator.of(context).push(
                 MaterialPageRoute(
@@ -37,6 +42,9 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               );
             }
+          } else if (state.status == AuthStatus.authenticated) {
+            Navigator.of(context).popUntil((route) => route.isFirst);
+            Navigator.of(context).pushReplacementNamed('/weather');
           } else if (state.status == AuthStatus.error) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.errorMessage ?? 'Login failed')),

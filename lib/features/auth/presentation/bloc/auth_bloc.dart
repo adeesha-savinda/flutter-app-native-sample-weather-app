@@ -9,8 +9,36 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc({required this.authRepository}) : super(const AuthState()) {
     on<AuthInitiated>(_onAuthInitiated);
     on<UsernameAndPasswordSubmitted>(_onUsernameAndPasswordSubmitted);
+    on<IdentifierFirstSubmitted>(_onIdentifierFirstSubmitted);
     on<EmailOtpSubmitted>(_onEmailOtpSubmitted);
     on<AuthReset>(_onAuthReset);
+  }
+
+  Future<void> handleResponse(
+    Map<String, dynamic> response,
+    Emitter<AuthState> emit,
+  ) async {
+    if (response['flowStatus'] == 'INCOMPLETE' ||
+        response['flowStatus'] == 'FAIL_INCOMPLETE') {
+      return emit(
+        state.copyWith(
+          status: AuthStatus.authInProgress,
+          flowId: response['flowId'],
+          nextAuthenticator:
+              response['nextStep']['authenticators'][0]['authenticator'],
+          nextAuthenticatorId:
+              response['nextStep']['authenticators'][0]['authenticatorId'],
+        ),
+      );
+    } else if (response['flowStatus'] == 'SUCCESS_COMPLETED') {
+      return emit(state.copyWith(status: AuthStatus.authenticated));
+    }
+    return emit(
+      state.copyWith(
+        status: AuthStatus.error,
+        errorMessage: response['message'] ?? 'Authentication failed',
+      ),
+    );
   }
 
   Future<void> _onAuthInitiated(
@@ -20,18 +48,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(state.copyWith(status: AuthStatus.loading));
     try {
       final response = await authRepository.initAuth();
-      if (response['flowStatus'].contains('INCOMPLETE')) {
-        emit(
-          state.copyWith(
-            status: AuthStatus.authInProgress,
-            flowId: response['flowId'],
-            nextAuthenticator:
-                response['nextStep']['authenticators'][0]['authenticator'],
-            nextAuthenticatorId:
-                response['nextStep']['authenticators'][0]['authenticatorId'],
-          ),
-        );
-      }
+      handleResponse(response, emit);
     } catch (e) {
       emit(
         state.copyWith(status: AuthStatus.error, errorMessage: e.toString()),
@@ -51,19 +68,29 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         event.username,
         event.password,
       );
-      if (response['flowStatus'] == 'INCOMPLETE' ||
-          response['flowStatus'] == 'FAIL_INCOMPLETE') {
-        emit(
-          state.copyWith(
-            status: AuthStatus.authInProgress,
-            flowId: response['flowId'],
-            nextAuthenticator:
-                response['nextStep']['authenticators'][0]['authenticator'],
-            nextAuthenticatorId:
-                response['nextStep']['authenticators'][0]['authenticatorId'],
-          ),
-        );
-      }
+      handleResponse(response, emit);
+    } catch (e) {
+      emit(
+        state.copyWith(
+          status: AuthStatus.error,
+          errorMessage: 'Authentication Error',
+        ),
+      );
+    }
+  }
+
+  Future<void> _onIdentifierFirstSubmitted(
+    IdentifierFirstSubmitted event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(state.copyWith(status: AuthStatus.loading));
+    try {
+      final response = await authRepository.identifierFirst(
+        state.flowId!,
+        state.nextAuthenticatorId!,
+        event.identifier,
+      );
+      handleResponse(response, emit);
     } catch (e) {
       emit(
         state.copyWith(
@@ -85,22 +112,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         state.nextAuthenticatorId!,
         event.otpCode,
       );
-      if (response['flowStatus'] == 'INCOMPLETE' ||
-          response['flowStatus'] == 'FAIL_INCOMPLETE') {
-        emit(
-          state.copyWith(
-            status: AuthStatus.authInProgress,
-            flowId: response['flowId'],
-            nextAuthenticator:
-                response['nextStep']['authenticators'][0]['authenticator'],
-            nextAuthenticatorId:
-                response['nextStep']['authenticators'][0]['authenticatorId'],
-          ),
-        );
-      }
-      if (response['flowStatus'] == 'SUCCESS_COMPLETED') {
-        emit(state.copyWith(status: AuthStatus.authenticated));
-      }
+      handleResponse(response, emit);
     } catch (e) {
       emit(
         state.copyWith(

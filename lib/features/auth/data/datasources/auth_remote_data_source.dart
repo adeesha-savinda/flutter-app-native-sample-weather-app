@@ -11,6 +11,11 @@ abstract class AuthRemoteDataSource {
     String username,
     String password,
   );
+  Future<Map<String, dynamic>> identifierFirst(
+    String currentFlowId,
+    String nextAuthenticatorId,
+    String identifier,
+  );
   Future<Map<String, dynamic>> emailOtp(
     String currentFlowId,
     String nextAuthenticatorId,
@@ -92,6 +97,26 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         'selectedAuthenticator': {
           'authenticatorId': nextAuthenticatorId,
           'params': {'username': username, 'password': password},
+        },
+      }),
+    );
+    return response;
+  }
+
+  @override
+  Future<Map<String, dynamic>> identifierFirst(
+    String currentFlowId,
+    String nextAuthenticatorId,
+    String identifier,
+  ) async {
+    final response = await authClient.post(
+      '/oauth2/authn',
+      {'Accept': 'application/json', 'Content-Type': 'application/json'},
+      jsonEncode({
+        'flowId': currentFlowId,
+        'selectedAuthenticator': {
+          'authenticatorId': nextAuthenticatorId,
+          'params': {'username': identifier},
         },
       }),
     );
